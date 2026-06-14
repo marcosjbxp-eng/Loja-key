@@ -1,6 +1,7 @@
 from django.apps import AppConfig
 
 
-class StoreConfig(AppConfig):
+class AccountsConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "store"
+    name = "apps.accounts"
+    label = "accounts"

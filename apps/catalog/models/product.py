@@ -1,22 +1,9 @@
 from django.db import models
 
 
-class Category(models.Model):
-    name = models.CharField(max_length=100)
-    slug = models.SlugField(unique=True)
-    description = models.TextField(blank=True)
-
-    class Meta:
-        verbose_name_plural = "categories"
-        ordering = ["name"]
-
-    def __str__(self):
-        return self.name
-
-
 class Product(models.Model):
     category = models.ForeignKey(
-        Category,
+        "catalog.Category",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
@@ -33,6 +20,9 @@ class Product(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        app_label = "catalog"
+        verbose_name = "Produto"
+        verbose_name_plural = "Produtos"
         ordering = ["-created_at"]
 
     def __str__(self):

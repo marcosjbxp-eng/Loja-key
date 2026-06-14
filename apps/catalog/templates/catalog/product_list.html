@@ -35,7 +35,7 @@
       <h2 class="mb-3 text-sm font-semibold text-foreground">Categorias</h2>
       <nav class="flex flex-col gap-1">
         <a
-          href="{% url 'store:product_list' %}"
+          href="{% url 'catalog:product_list' %}"
           class="flex items-center justify-between rounded-radius px-3 py-2 text-sm transition-colors
             {% if not active_category %}bg-primary text-primary-foreground font-medium{% else %}text-muted-foreground hover:bg-accent hover:text-accent-foreground{% endif %}"
         >
@@ -43,7 +43,7 @@
         </a>
         {% for category in categories %}
         <a
-          href="{% url 'store:product_list' %}?categoria={{ category.slug }}"
+          href="{% url 'catalog:product_list' %}?categoria={{ category.slug }}"
           class="flex items-center justify-between rounded-radius px-3 py-2 text-sm transition-colors
             {% if active_category.slug == category.slug %}bg-primary text-primary-foreground font-medium{% else %}text-muted-foreground hover:bg-accent hover:text-accent-foreground{% endif %}"
         >
@@ -60,7 +60,7 @@
     {% if products %}
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {% for product in products %}
-      {% include "store/partials/product_card.html" %}
+      {% include "catalog/partials/product_card.html" %}
       {% endfor %}
     </div>
     {% else %}

@@ -1,14 +1,6 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Product, Category
 
-
-def home(request):
-    featured_products = Product.objects.filter(active=True)[:8]
-    categories = Category.objects.all()
-    return render(request, "store/home.html", {
-        "featured_products": featured_products,
-        "categories": categories,
-    })
+from apps.catalog.models import Category, Product
 
 
 def product_list(request):
@@ -22,7 +14,7 @@ def product_list(request):
     else:
         category = None
 
-    return render(request, "store/product_list.html", {
+    return render(request, "catalog/product_list.html", {
         "products": products,
         "categories": categories,
         "active_category": category,
@@ -34,7 +26,7 @@ def product_detail(request, slug):
     related = Product.objects.filter(
         category=product.category, active=True
     ).exclude(pk=product.pk)[:4]
-    return render(request, "store/product_detail.html", {
+    return render(request, "catalog/product_detail.html", {
         "product": product,
         "related_products": related,
     })

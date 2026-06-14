@@ -20,9 +20,11 @@ INSTALLED_APPS = [
     "django_browser_reload",
     "crispy_forms",
     "crispy_tailwind",
-    # Local
+    # Local — feature apps
     "theme",
-    "store",
+    "apps.catalog",
+    "apps.cart",
+    "apps.accounts",
 ]
 
 TAILWIND_APP_NAME = "theme"

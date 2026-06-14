@@ -6,7 +6,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("__reload__/", include("django_browser_reload.urls")),
-    path("", include("store.urls", namespace="store")),
+    path("", include("apps.catalog.urls", namespace="catalog")),
 ]
 
 if settings.DEBUG:
