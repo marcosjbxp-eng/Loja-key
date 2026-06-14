@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Loja-key{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}" />
+
+  <!-- Alpine.js for interactive components -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="h-full bg-background font-sans antialiased" x-data="{ darkMode: false }" :class="{ 'dark': darkMode }">
+
+  <!-- Navbar -->
+  <nav class="border-b border-border bg-card shadow-sm" x-data="{ mobileOpen: false }">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+          <a href="/" class="flex items-center gap-2">
+            <div class="flex h-8 w-8 items-center justify-center rounded-radius bg-primary">
+              <span class="text-sm font-bold text-primary-foreground">LK</span>
+            </div>
+            <span class="text-xl font-semibold text-foreground">Loja-key</span>
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex md:items-center md:gap-6">
+          <a href="/" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Início</a>
+          <a href="/produtos/" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Produtos</a>
+          <a href="/sobre/" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Sobre</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Dark mode toggle -->
+          <button
+            @click="darkMode = !darkMode"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-radius border border-input bg-background text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            aria-label="Toggle dark mode"
+          >
+            <svg x-show="!darkMode" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg x-show="darkMode" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <!-- Cart -->
+          <a href="/carrinho/" class="relative inline-flex h-9 w-9 items-center justify-center rounded-radius border border-input bg-background text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </a>
+
+          <!-- Mobile menu button -->
+          <button
+            @click="mobileOpen = !mobileOpen"
+            class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-radius border border-input bg-background text-muted-foreground"
+            aria-label="Menu"
+          >
+            <svg x-show="!mobileOpen" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg x-show="mobileOpen" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <div class="flex flex-col gap-2 pt-2">
+          <a href="/" class="rounded-radius px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground">Início</a>
+          <a href="/produtos/" class="rounded-radius px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground">Produtos</a>
+          <a href="/sobre/" class="rounded-radius px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground">Sobre</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Messages (Django flash messages) -->
+  {% if messages %}
+  <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+    {% for message in messages %}
+    <div
+      x-data="{ show: true }"
+      x-show="show"
+      x-transition
+      class="mb-3 flex items-start justify-between rounded-radius border px-4 py-3 text-sm
+        {% if message.tags == 'success' %}border-green-200 bg-green-50 text-green-800
+        {% elif message.tags == 'error' %}border-destructive bg-red-50 text-destructive
+        {% elif message.tags == 'warning' %}border-yellow-200 bg-yellow-50 text-yellow-800
+        {% else %}border-border bg-muted text-foreground{% endif %}"
+    >
+      <span>{{ message }}</span>
+      <button @click="show = false" class="ml-4 opacity-70 hover:opacity-100">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Main content -->
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-border bg-card">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div class="flex items-center gap-2">
+          <div class="flex h-6 w-6 items-center justify-center rounded bg-primary">
+            <span class="text-xs font-bold text-primary-foreground">LK</span>
+          </div>
+          <span class="text-sm font-medium text-foreground">Loja-key</span>
+        </div>
+        <p class="text-xs text-muted-foreground">&copy; {% now "Y" %} Loja-key. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  {% block extra_scripts %}{% endblock %}
+
+  {% if debug %}
+  <script src="{% url 'django_browser_reload:events' %}" defer></script>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Loja-key — Início{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/10 via-background to-secondary/20 px-8 py-20 text-center mb-12">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.12),rgba(255,255,255,0))]"></div>
+  <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
+    Bem-vindo à <span class="text-primary">Loja-key</span>
+  </h1>
+  <p class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+    Encontre os melhores produtos com qualidade e preço justo.
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-4">
+    <a
+      href="{% url 'store:product_list' %}"
+      class="inline-flex items-center justify-center gap-2 rounded-radius bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+    >
+      Ver produtos
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <a
+      href="/sobre/"
+      class="inline-flex items-center justify-center rounded-radius border border-input bg-background px-6 py-3 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+    >
+      Saiba mais
+    </a>
+  </div>
+</section>
+
+<!-- Categories -->
+{% if categories %}
+<section class="mb-12">
+  <h2 class="text-2xl font-semibold tracking-tight text-foreground mb-6">Categorias</h2>
+  <div class="flex flex-wrap gap-2">
+    <a
+      href="{% url 'store:product_list' %}"
+      class="inline-flex items-center rounded-full border border-border bg-secondary px-4 py-1.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+    >
+      Todos
+    </a>
+    {% for category in categories %}
+    <a
+      href="{% url 'store:product_list' %}?categoria={{ category.slug }}"
+      class="inline-flex items-center rounded-full border border-border bg-secondary px-4 py-1.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+    >
+      {{ category.name }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Featured Products -->
+<section>
+  <div class="mb-6 flex items-center justify-between">
+    <h2 class="text-2xl font-semibold tracking-tight text-foreground">Produtos em destaque</h2>
+    <a href="{% url 'store:product_list' %}" class="text-sm font-medium text-primary hover:underline">
+      Ver todos →
+    </a>
+  </div>
+
+  {% if featured_products %}
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {% for product in featured_products %}
+    {% include "store/partials/product_card.html" %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <!-- Empty state -->
+  <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/30 py-20 text-center">
+    <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-muted">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+    </div>
+    <h3 class="text-lg font-semibold text-foreground">Nenhum produto cadastrado</h3>
+    <p class="mt-1 text-sm text-muted-foreground">Adicione produtos pelo painel admin.</p>
+    <a
+      href="/admin/store/product/add/"
+      class="mt-4 inline-flex items-center gap-2 rounded-radius bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      Adicionar produto
+    </a>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Stats Banner -->
+<section class="mt-16 grid grid-cols-2 gap-6 rounded-2xl border border-border bg-card p-8 shadow-sm sm:grid-cols-4">
+  {% for stat in stats %}
+  <div class="text-center">
+    <p class="text-3xl font-bold text-primary">{{ stat.value }}</p>
+    <p class="mt-1 text-sm text-muted-foreground">{{ stat.label }}</p>
+  </div>
+  {% empty %}
+  <div class="text-center">
+    <p class="text-3xl font-bold text-primary">100+</p>
+    <p class="mt-1 text-sm text-muted-foreground">Produtos</p>
+  </div>
+  <div class="text-center">
+    <p class="text-3xl font-bold text-primary">500+</p>
+    <p class="mt-1 text-sm text-muted-foreground">Clientes</p>
+  </div>
+  <div class="text-center">
+    <p class="text-3xl font-bold text-primary">99%</p>
+    <p class="mt-1 text-sm text-muted-foreground">Satisfação</p>
+  </div>
+  <div class="text-center">
+    <p class="text-3xl font-bold text-primary">24h</p>
+    <p class="mt-1 text-sm text-muted-foreground">Suporte</p>
+  </div>
+  {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} — Loja-key{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<nav class="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
+  <a href="{% url 'store:home' %}" class="hover:text-foreground transition-colors">Início</a>
+  <span>/</span>
+  <a href="{% url 'store:product_list' %}" class="hover:text-foreground transition-colors">Produtos</a>
+  {% if product.category %}
+  <span>/</span>
+  <a href="{% url 'store:product_list' %}?categoria={{ product.category.slug }}" class="hover:text-foreground transition-colors">{{ product.category.name }}</a>
+  {% endif %}
+  <span>/</span>
+  <span class="text-foreground font-medium">{{ product.name }}</span>
+</nav>
+
+<div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+
+  <!-- Image -->
+  <div class="relative aspect-square overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
+    {% if product.image %}
+    <img
+      src="{{ product.image.url }}"
+      alt="{{ product.name }}"
+      class="h-full w-full object-cover"
+    />
+    {% else %}
+    <div class="flex h-full w-full items-center justify-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground/30"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Info -->
+  <div class="flex flex-col" x-data="{ qty: 1 }">
+
+    {% if product.category %}
+    <p class="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
+      {{ product.category.name }}
+    </p>
+    {% endif %}
+
+    <h1 class="text-3xl font-bold tracking-tight text-foreground">{{ product.name }}</h1>
+
+    <!-- Price -->
+    <div class="mt-4 flex items-baseline gap-2">
+      <span class="text-3xl font-bold text-foreground">R$ {{ product.price|floatformat:2 }}</span>
+    </div>
+
+    <!-- Stock badge -->
+    <div class="mt-3">
+      {% if product.in_stock %}
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800">
+        <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+        Em estoque ({{ product.stock }} unidade{{ product.stock|pluralize }})
+      </span>
+      {% else %}
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-800">
+        <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+        Esgotado
+      </span>
+      {% endif %}
+    </div>
+
+    <!-- Description -->
+    {% if product.description %}
+    <div class="mt-6 prose prose-sm max-w-none text-muted-foreground">
+      <p>{{ product.description }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Separator -->
+    <div class="my-6 h-px bg-border"></div>
+
+    <!-- Quantity + CTA -->
+    <div class="flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <label class="text-sm font-medium text-foreground">Quantidade</label>
+        <div class="flex items-center rounded-radius border border-input bg-background shadow-sm">
+          <button
+            @click="if(qty > 1) qty--"
+            class="flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>
+          </button>
+          <span x-text="qty" class="w-10 text-center text-sm font-medium text-foreground"></span>
+          <button
+            @click="qty++"
+            class="flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button
+          class="flex-1 inline-flex items-center justify-center gap-2 rounded-radius bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none"
+          {% if not product.in_stock %}disabled{% endif %}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          {% if product.in_stock %}Adicionar ao carrinho{% else %}Indisponível{% endif %}
+        </button>
+
+        <button
+          class="inline-flex h-12 w-12 items-center justify-center rounded-radius border border-input bg-background text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          aria-label="Favoritar"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Meta info -->
+    <div class="mt-6 rounded-radius border border-border bg-muted/40 p-4 text-xs text-muted-foreground space-y-1">
+      <p>Adicionado em {{ product.created_at|date:"d/m/Y" }}</p>
+      {% if product.updated_at %}
+      <p>Atualizado em {{ product.updated_at|date:"d/m/Y" }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Related products -->
+{% if related_products %}
+<section class="mt-16">
+  <h2 class="text-2xl font-semibold tracking-tight text-foreground mb-6">Produtos relacionados</h2>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {% for product in related_products %}
+    {% include "store/partials/product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
