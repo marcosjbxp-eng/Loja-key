@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Sair — Loja-key{% endblock %}
+
+{% block content %}
+<div class="flex min-h-[50vh] items-center justify-center">
+  <div class="w-full max-w-sm text-center">
+    <div class="rounded-2xl border border-border bg-card p-8 shadow-sm">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-muted">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+      </div>
+      <h1 class="text-xl font-bold text-foreground">Sair da conta?</h1>
+      <p class="mt-2 text-sm text-muted-foreground">Tem certeza que deseja encerrar sua sessão?</p>
+
+      <form method="POST" action="{% url 'account_logout' %}" class="mt-6 flex flex-col gap-3">
+        {% csrf_token %}
+        <button
+          type="submit"
+          class="w-full rounded-radius bg-destructive px-4 py-2.5 text-sm font-semibold text-destructive-foreground shadow transition-colors hover:bg-destructive/90"
+        >
+          Sim, sair
+        </button>
+        <a
+          href="/"
+          class="w-full rounded-radius border border-input bg-background px-4 py-2.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          Cancelar
+        </a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

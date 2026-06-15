@@ -2,8 +2,25 @@ Django==5.2.15
 asgiref==3.11.1
 sqlparse==0.5.5
 Pillow==12.2.0
+
+# Tailwind
 django-tailwind==4.5.0
 pytailwindcss==0.3.1
 django-browser-reload==1.21.0
+
+# Forms
 django-crispy-forms==2.6
 crispy-tailwind==1.0.3
+
+# PostgreSQL
+psycopg2-binary==2.9.12
+dj-database-url==3.1.2
+
+# Environment
+python-dotenv==1.2.2
+
+# Auth / OAuth
+django-allauth==65.18.0
+cryptography==49.0.0
+cffi==2.0.0
+PyJWT==2.13.0
